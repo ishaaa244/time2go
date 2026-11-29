@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Time 2 GO - Budget Planner</title>
+
+<link rel="stylesheet" href="chatbot.css">
+
+<style>
+
+:root{
+    --bg:#F8FAFC;
+    --card:#FFFFFF;
+    --text:#111827;
+    --nav:#0F172A;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+.wrap{
+    width:95%;
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+.site-header{
+    background:var(--nav);
+    padding:15px 25px;
+    border-radius:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.brand{
+    color:white;
+    font-size:26px;
+    font-weight:900;
+}
+
+.topnav ul{
+    list-style:none;
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.topnav a{
+    color:white;
+    text-decoration:none;
+    padding:8px 14px;
+    border-radius:10px;
+}
+
+.topnav a:hover{
+    background:rgba(255,255,255,.1);
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    font-weight:700;
+}
+
+select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    margin-top:8px;
+}
+
+.levels{
+    display:flex;
+    gap:20px;
+    margin-top:12px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:14px 24px;
+    border:none;
+    border-radius:50px;
+    text-decoration:none;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.btn-primary{
+    background:#8B5CF6;
+    color:white;
+}
+
+.result{
+    display:none;
+    margin-top:25px;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+}
+
+.line{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid #eee;
+}
+
+.actions{
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+    flex-wrap:wrap;
+}
+
+.budget-bar{
+    height:12px;
+    background:#E5E7EB;
+    border-radius:50px;
+    overflow:hidden;
+    margin-top:15px;
+}
+
+#barFill{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#06B6D4,#8B5CF6);
+}
+
+#travelStyle{
+    margin-top:15px;
+    font-weight:600;
+}
+
+#tripSummary{
+    margin-top:15px;
+    color:#666;
+}
+
+footer{
+    margin-top:30px;
+    padding-top:15px;
+    border-top:1px solid #ddd;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header class="site-header">
+
+<div class="brand">
+Time 2 GO
+</div>
+
+<nav class="topnav">
+<ul>
+<li><a href="indexpage.html">HOME</a></li>
+<li><a href="destinationspage.html">DESTINATIONS</a></li>
+<li><a href="budgetpage.html">BUDGET</a></li>
+<li><a href="packinglist.html">PACKING LIST</a></li>
+<li><a href="experiencespage.html">EXPERIENCES</a></li>
+<li><a href="contactpage.html">CONTACT</a></li>
+</ul>
+</nav>
+
+</header>
+
+<h1>Trip Cost Planner</h1>
+
+<p style="margin-bottom:25px;color:#64748B;">
+Estimate your travel costs before you start your adventure.
+</p>
+
+<div class="card">
+
+<label for="dest">Destination</label>
+
+<select id="dest">
+
+<option value="">Select Destination</option>
+
+<option>Bali</option>
+<option>Tokyo</option>
+<option>Paris</option>
+<option>Dubai</option>
+<option>Delhi</option>
+<option>Greece</option>
+<option>Kenya</option>
+<option>Rome</option>
+<option>New York</option>
+
+</select>
+
+<label>Travel Style</label>
+
+<div class="levels">
+
+<label>
+<input type="radio" name="level" value="luxury">
+Luxury ✨
+</label>
+
+<label>
+<input type="radio" name="level" value="comfort" checked>
+Comfort 😊
+</label>
+
+<label>
+<input type="radio" name="level" value="backpacker">
+Backpacker 🎒
+</label>
+
+</div>
+
+<br>
+
+<button id="estimate" class="btn btn-primary">
+Calculate Budget
+</button>
+
+<div id="result" class="result">
+
+<div class="line">
+<span>Destination</span>
+<strong id="rDest"></strong>
+</div>
+
+<div class="line">
+<span>Travel Style</span>
+<strong id="rLevel"></strong>
+</div>
+
+<div class="line">
+<span>Flights</span>
+<strong id="rFlights"></strong>
+</div>
+
+<div class="line">
+<span>Accommodation</span>
+<strong id="rAccom"></strong>
+</div>
+
+<div class="line">
+<span>Food</span>
+<strong id="rFood"></strong>
+</div>
+
+<div class="line">
+<span>Transport</span>
+<strong id="rTransport"></strong>
+</div>
+
+<div class="line">
+<span>Daily Estimate</span>
+<strong id="rDaily"></strong>
+</div>
+
+<div class="line">
+<span>Total Budget</span>
+<strong id="rTotal"></strong>
+</div>
+
+<div id="travelStyle"></div>
+
+<div class="budget-bar">
+<div id="barFill"></div>
+</div>
+
+<div id="tripSummary"></div>
+
+<div class="actions">
+
+<a
+id="toPacking"
+class="btn btn-primary"
+href="#">
+Packing List
+</a>
+
+<a
+id="toExperiences"
+class="btn btn-primary"
+href="#">
+Experiences
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+© <span id="year"></span> Time 2 GO
+</footer>
+
+</div>
+
+<button id="chatBtn" onclick="toggleChat()">
+🌍
+</button>
+
+<div id="chatbox" class="hidden">
+
+<div class="chat-header">
+<span>Travel Assistant</span>
+<button onclick="toggleChat()">✕</button>
+</div>
+
+<div id="chat-content"></div>
+
+</div>
+
+<script src="chatbot.js"></script>
+
+<script>
+
+const base={
+'Bali':{f:30000,a:7000,fo:1500,t:2000},
+'Tokyo':{f:60000,a:9000,fo:2000,t:3000},
+'Paris':{f:65000,a:10000,fo:2500,t:3500},
+'Dubai':{f:25000,a:8000,fo:1800,t:2500},
+'Delhi':{f:8000,a:4000,fo:1000,t:1200},
+'Greece':{f:55000,a:9000,fo:2000,t:3000},
+'Kenya':{f:70000,a:8000,fo:1800,t:4000},
+'Rome':{f:60000,a:9500,fo:2200,t:3200},
+'New York':{f:75000,a:12000,fo:3000,t:4000}
+};
+
+const mult={
+luxury:1.6,
+comfort:1.0,
+backpacker:0.65
+};
+
+document.getElementById("estimate").addEventListener("click",function(){
+
+const dest=document.getElementById("dest").value;
+
+if(!dest){
+alert("Please select a destination");
+return;
+}
+
+const level=document.querySelector('input[name="level"]:checked').value;
+
+const b=base[dest];
+
+const flights=Math.round(b.f*mult[level]);
+const accom=Math.round(b.a*mult[level]);
+const food=Math.round(b.fo*mult[level]);
+const transport=Math.round(b.t*mult[level]);
+
+const total=
+flights+
+accom+
+food+
+transport;
+
+const daily=
+Math.round(total/5);
+
+document.getElementById("rDest").textContent=dest;
+document.getElementById("rLevel").textContent=level;
+document.getElementById("rFlights").textContent="₹"+flights.toLocaleString("en-IN");
+document.getElementById("rAccom").textContent="₹"+accom.toLocaleString("en-IN");
+document.getElementById("rFood").textContent="₹"+food.toLocaleString("en-IN");
+document.getElementById("rTransport").textContent="₹"+transport.toLocaleString("en-IN");
+document.getElementById("rDaily").textContent="₹"+daily.toLocaleString("en-IN");
+document.getElementById("rTotal").textContent="₹"+total.toLocaleString("en-IN");
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("tripSummary").innerHTML=
+"Estimated budget for your trip to <strong>"+dest+"</strong>: ₹"+total.toLocaleString("en-IN");
+
+document.getElementById("barFill").style.width=
+Math.min((total/150000)*100,100)+"%";
+
+document.getElementById("toPacking").href=
+"packinglist.html?dest="+encodeURIComponent(dest);
+
+document.getElementById("toExperiences").href=
+"experiencespage.html?dest="+encodeURIComponent(dest);
+
+if(level==="luxury"){
+document.getElementById("travelStyle").innerHTML="✨ Luxury Traveller";
+}
+else if(level==="comfort"){
+document.getElementById("travelStyle").innerHTML="😊 Comfortable Traveller";
+}
+else{
+document.getElementById("travelStyle").innerHTML="🎒 Backpacker";
+}
+
+});
+
+document.getElementById("year").textContent=
+new Date().getFullYear();
+
+</script>
+
+</body>
+</html>

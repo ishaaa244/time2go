@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="chatbot.css">
+  <title>Time 2 GO — Contact & Feedback</title>
+ 
+<style>
+:root{
+    --bg:#F8FAFC;
+    --card:#FFFFFF;
+    --text:#111827;
+    --nav:#0F172A;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+.wrap{
+    width:95%;
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+.site-header{
+    background:var(--nav);
+
+    padding:15px 25px;
+
+    border-radius:18px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:30px;
+}
+
+.brand{
+    color:white;
+    font-size:26px;
+    font-weight:900;
+}
+
+.topnav ul{
+    list-style:none;
+
+    display:flex;
+
+    gap:8px;
+
+    flex-wrap:wrap;
+}
+
+.topnav a{
+    color:white;
+    text-decoration:none;
+
+    padding:8px 14px;
+
+    border-radius:10px;
+}
+
+.topnav a:hover{
+    background:rgba(255,255,255,.1);
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+.lead{
+    color:#64748B;
+    margin-bottom:20px;
+}
+
+.card{
+    background:white;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.08);
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    font-weight:700;
+}
+
+input,
+textarea,
+select{
+
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid #E5E7EB;
+
+    border-radius:12px;
+
+    margin-top:8px;
+}
+
+textarea{
+    min-height:140px;
+}
+
+.row{
+    display:flex;
+    gap:20px;
+}
+
+.col{
+    flex:1;
+}
+
+.small{
+    color:#64748B;
+    margin-top:15px;
+}
+
+.actions{
+    margin-top:20px;
+
+    display:flex;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+}
+
+.btn{
+    border:none;
+
+    border-radius:50px;
+
+    padding:14px 24px;
+
+    font-weight:700;
+
+    cursor:pointer;
+}
+
+.btn-primary{
+
+    background:#8B5CF6;
+
+    color:white;
+}
+
+.btn-ghost{
+
+    background:#E5E7EB;
+
+    color:#111827;
+}
+
+.message{
+    display:none;
+
+    margin-top:15px;
+
+    padding:12px;
+
+    border-radius:12px;
+}
+
+.success{
+    background:#DCFCE7;
+    color:#166534;
+}
+
+.error{
+    background:#FEE2E2;
+    color:#991B1B;
+}
+
+.admin{
+
+    background:white;
+
+    margin-top:25px;
+
+    padding:25px;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.08);
+}
+
+.feedback-item{
+    padding:15px 0;
+    border-bottom:1px solid #E5E7EB;
+}
+
+footer{
+
+    margin-top:30px;
+
+    border-top:1px solid #ddd;
+
+    padding-top:15px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    flex-wrap:wrap;
+}
+
+footer a{
+    text-decoration:none;
+    color:#8B5CF6;
+}
+
+.social{
+    display:flex;
+    gap:10px;
+}
+
+.btn:hover{
+    opacity:.9;
+}
+
+@media(max-width:768px){
+
+.row{
+    flex-direction:column;
+}
+
+.site-header{
+    flex-direction:column;
+    gap:15px;
+}
+
+}
+</style>
+
+  
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <div class="brand">Time 2 GO</div>
+
+      <nav class="topnav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="indexpage.html">HOME</a></li>
+          <li><a href="destinationspage.html">DESTINATIONS</a></li>
+          <li><a href="packinglist.html">PACKING LIST</a></li>
+          <li><a href="budgetpage.html">BUDGET</a></li>
+          <li><a href="experiencespage.html">EXPERIENCES</a></li>
+          <li><a href="contactpage.html">CONTACT</a></li>
+        </ul>
+      </nav>
+    </header>
+
+
+
+    <main>
+      <h1>Contact & Feedback</h1>
+      <p class="lead">Send us a message or leave feedback about the site or a destination. Your feedback is saved locally in your browser so you can review it later.</p>
+
+      <div class="card" role="form" aria-labelledby="contact-heading">
+        <label for="name">Name</label>
+        <input id="name" type="text" placeholder="Your name">
+
+        <div class="row">
+          <div class="col">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com">
+          </div>
+
+          <div class="col">
+            <label for="subject">Subject</label>
+            <select id="subject">
+              <option value="">— Select subject —</option>
+              <option>General question</option>
+              <option>Report a bug</option>
+              <option>Suggestion</option>
+              <option>Partnership</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="message">Message / Feedback</label>
+        <textarea id="message" placeholder="Write your message or feedback here"></textarea>
+
+        <label for="rating">Rate your experience with this site</label>
+        <select id="rating">
+          <option value="">— Select rating —</option>
+          <option value="5">5 — Excellent</option>
+          <option value="4">4 — Very good</option>
+          <option value="3">3 — Good</option>
+          <option value="2">2 — Fair</option>
+          <option value="1">1 — Poor</option>
+        </select>
+
+        <div class="small">If you want a reply, include your email. We store feedback locally only; to send an email copy the text and use your mail client.</div>
+
+        <div class="actions">
+          <button id="submitBtn" class="btn btn-primary" type="button">Send Feedback</button>
+          <button id="clearBtn" class="btn btn-ghost" type="button">Clear Form</button>
+        </div>
+
+        <div id="msgSuccess" class="message success" role="status">Thank you — your feedback was saved.</div>
+        <div id="msgError" class="message error" role="alert">Please fill in your name and message.</div>
+      </div>
+
+      <!-- Admin / saved feedback (local only) -->
+      <div class="admin" aria-live="polite">
+        <strong>Saved feedback (local)</strong>
+        <div id="savedList">
+          <div class="small">No feedback saved yet.</div>
+        </div>
+        <div style="margin-top:8px;">
+          <button id="clearAllSaved" class="btn btn-ghost" type="button">Clear all saved feedback</button>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Time 2 GO</div>
+      <div class="social" aria-label="social links">
+        <a href="#" title="Instagram">Instagram</a>
+        <a href="#" title="Facebook">Facebook</a>
+        <a href="#" title="Twitter">Twitter</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Basic, easy-to-explain JS: validate, save to localStorage, show messages, list saved feedback.
+    (function(){
+      var submitBtn = document.getElementById('submitBtn');
+      var clearBtn = document.getElementById('clearBtn');
+      var clearAllSaved = document.getElementById('clearAllSaved');
+      var msgSuccess = document.getElementById('msgSuccess');
+      var msgError = document.getElementById('msgError');
+      var savedList = document.getElementById('savedList');
+
+      function key() { return 't2go_feedback_list'; }
+
+      function showMessage(el) {
+        msgSuccess.style.display = 'none';
+        msgError.style.display = 'none';
+        if (el) el.style.display = 'block';
+        setTimeout(function(){ if(el) el.style.display = 'none'; }, 3500);
+      }
+
+      function loadSaved() {
+        var raw = localStorage.getItem(key());
+        var arr = raw ? JSON.parse(raw) : [];
+        renderSaved(arr);
+      }
+
+      function renderSaved(arr) {
+        savedList.innerHTML = '';
+        if (!arr.length) {
+          savedList.innerHTML = '<div class="small">No feedback saved yet.</div>';
+          return;
+        }
+        for (var i = arr.length - 1; i >= 0; i--) { // newest first
+          var it = arr[i];
+          var div = document.createElement('div');
+          div.className = 'feedback-item';
+          var when = new Date(it.timestamp).toLocaleString();
+          div.innerHTML = '<div style="font-weight:700">' + escapeHtml(it.name || 'Anonymous') + ' <span style="font-weight:400;color:#6b7280">(' + when + ')</span></div>'
+                        + '<div class="small" style="margin-top:4px"><strong>Subject:</strong> ' + escapeHtml(it.subject || '') + ' &nbsp; <strong>Rating:</strong> ' + (it.rating || '-') + '</div>'
+                        + '<div style="margin-top:6px">' + escapeHtml(it.message) + '</div>'
+                        + (it.email ? '<div class="small" style="margin-top:6px;color:#0b76ef">Reply to: ' + escapeHtml(it.email) + '</div>' : '');
+          savedList.appendChild(div);
+        }
+      }
+
+      function escapeHtml(s) {
+        if (!s) return '';
+        return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+
+      submitBtn.addEventListener('click', function(){
+        var name = document.getElementById('name').value.trim();
+        var email = document.getElementById('email').value.trim();
+        var subject = document.getElementById('subject').value;
+        var message = document.getElementById('message').value.trim();
+        var rating = document.getElementById('rating').value;
+
+        if (!name || !message) {
+          showMessage(msgError);
+          return;
+        }
+
+        var entry = {
+          name: name,
+          email: email,
+          subject: subject,
+          message: message,
+          rating: rating,
+          timestamp: Date.now()
+        };
+
+        // save to localStorage array
+        var raw = localStorage.getItem(key());
+        var arr = raw ? JSON.parse(raw) : [];
+        arr.push(entry);
+        localStorage.setItem(key(), JSON.stringify(arr));
+
+        // show success, clear form fields (except email to help replies)
+        showMessage(msgSuccess);
+        document.getElementById('name').value = '';
+        document.getElementById('subject').selectedIndex = 0;
+        document.getElementById('message').value = '';
+        document.getElementById('rating').selectedIndex = 0;
+
+        loadSaved();
+      });
+
+      clearBtn.addEventListener('click', function(){
+        document.getElementById('name').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('subject').selectedIndex = 0;
+        document.getElementById('message').value = '';
+        document.getElementById('rating').selectedIndex = 0;
+      });
+
+      clearAllSaved.addEventListener('click', function(){
+        if (!confirm('Clear all saved feedback from this browser? This cannot be undone.')) return;
+        localStorage.removeItem(key());
+        loadSaved();
+      });
+
+      // initial load
+      loadSaved();
+
+      // footer year
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+
+<button id="chatBtn" onclick="toggleChat()">
+🌍
+</button>
+
+<div id="chatbox" class="hidden">
+
+    <div class="chat-header">
+        <span>Travel Assistant</span>
+        <button onclick="toggleChat()">✖</button>
+    </div>
+
+    <div id="chat-content">
+    </div>
+
+</div>
+
+<script src="chatbot.js"></script>
+</body>
+</html>

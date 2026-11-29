@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rome | Time 2 GO</title>
+
+<link rel="stylesheet" href="chatbot.css">
+
+<style>
+
+:root{
+    --bg:#F8FAFC;
+    --card:#FFFFFF;
+    --text:#111827;
+    --nav:#0F172A;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+.wrap{
+    width:95%;
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+.site-header{
+    background:var(--nav);
+    padding:15px 25px;
+    border-radius:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.brand{
+    color:white;
+    font-size:26px;
+    font-weight:900;
+}
+
+.topnav ul{
+    list-style:none;
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.topnav a{
+    color:white;
+    text-decoration:none;
+    padding:8px 14px;
+    border-radius:10px;
+}
+
+.topnav a:hover{
+    background:rgba(255,255,255,.1);
+}
+
+.hero{
+    height:450px;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,.4),
+    rgba(0,0,0,.4)
+    ),
+    url("images/romehero.jpg");
+
+    background-size:cover;
+    background-position:center;
+
+    border-radius:25px;
+
+    display:flex;
+    align-items:center;
+
+    padding:50px;
+
+    margin-bottom:30px;
+}
+
+.hero h1{
+    color:white;
+    font-size:4rem;
+}
+
+.hero p{
+    color:white;
+    font-size:1.2rem;
+    margin-top:10px;
+    max-width:700px;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.info{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.info h3{
+    font-size:2rem;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:25px;
+    margin-bottom:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.card h2{
+    margin-bottom:15px;
+}
+
+.attractions{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.attraction{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.attraction img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.attraction h3{
+    padding:15px;
+}
+
+.attraction p{
+    padding:0 15px 15px;
+}
+
+.actions{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    background:#8B5CF6;
+    color:white;
+    text-decoration:none;
+    padding:14px 24px;
+    border-radius:50px;
+    font-weight:700;
+}
+
+footer{
+    margin-top:20px;
+}
+
+@media(max-width:900px){
+
+.info-grid{
+grid-template-columns:1fr 1fr;
+}
+
+.attractions{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header class="site-header">
+
+<div class="brand">
+Time 2 GO
+</div>
+
+<nav class="topnav">
+<ul>
+<li><a href="indexpage.html">HOME</a></li>
+<li><a href="destinationspage.html">DESTINATIONS</a></li>
+<li><a href="budgetpage.html">BUDGET</a></li>
+<li><a href="packinglist.html">PACKING LIST</a></li>
+<li><a href="experiencespage.html">EXPERIENCES</a></li>
+<li><a href="contactpage.html">CONTACT</a></li>
+</ul>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div>
+
+<h1>Rome, Italy</h1>
+
+<p>
+Walk through thousands of years of history in one of the world's
+most fascinating cities. Experience ancient ruins, incredible food,
+art, culture and timeless beauty.
+</p>
+
+</div>
+
+</section>
+
+<div class="info-grid">
+
+<div class="info">
+<h3>🏛</h3>
+<p>Ancient Wonders</p>
+</div>
+
+<div class="info">
+<h3>₹₹₹₹</h3>
+<p>Moderate to High Budget</p>
+</div>
+
+<div class="info">
+<h3>9.6/10</h3>
+<p>Traveller Rating</p>
+</div>
+
+<div class="info">
+<h3>16M+</h3>
+<p>Visitors Yearly</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Why Visit Rome?</h2>
+
+<p>
+Rome is often called the Eternal City because of its incredible history.
+Visitors can explore ancient ruins, admire world-famous architecture,
+enjoy authentic Italian cuisine and experience a culture that has
+influenced the world for centuries.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Top Attractions</h2>
+
+<div class="attractions">
+
+<div class="attraction">
+
+<img src="images/rome1.jpg">
+
+<h3>Colosseum</h3>
+
+<p>
+One of the most famous ancient monuments in the world.
+</p>
+
+</div>
+
+<div class="attraction">
+
+<img src="images/rome2.jpg">
+
+<h3>Trevi Fountain</h3>
+
+<p>
+A stunning baroque fountain where visitors toss coins for luck.
+</p>
+
+</div>
+
+<div class="attraction">
+
+<img src="images/rome3.jpg">
+
+<h3>Vatican City</h3>
+
+<p>
+Home to St. Peter's Basilica and the Sistine Chapel.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Travel Tips</h2>
+
+<ul>
+
+<li>✅ Book major attractions in advance.</li>
+<li>✅ Carry comfortable walking shoes.</li>
+<li>✅ Visit famous landmarks early in the morning.</li>
+<li>✅ Try authentic local restaurants away from tourist areas.</li>
+<li>✅ Carry a reusable water bottle.</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>Must-Try Foods</h2>
+
+<ul>
+
+<li>🍝 Carbonara</li>
+<li>🍕 Roman Pizza</li>
+<li>🍨 Gelato</li>
+<li>🧀 Cacio e Pepe</li>
+<li>☕ Italian Espresso</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>Fun Facts</h2>
+
+<ul>
+
+<li>🏛 Rome's history spans more than 2,500 years.</li>
+<li>🪙 Hundreds of thousands of euros are collected yearly from the Trevi Fountain.</li>
+<li>⛪ Vatican City is the world's smallest independent state.</li>
+<li>🏟 The Colosseum could hold around 50,000 spectators.</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>Plan Your Rome Trip</h2>
+
+<div class="actions">
+
+<a class="btn"
+href="budgetpage.html?dest=Rome">
+Budget Calculator
+</a>
+
+<a class="btn"
+href="packinglist.html?dest=Rome">
+Packing List
+</a>
+
+<a class="btn"
+href="experiencespage.html?dest=Rome">
+Experiences
+</a>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>© Time 2 GO</p>
+
+</footer>
+
+</div>
+
+<button id="chatBtn" onclick="toggleChat()">
+🌍
+</button>
+
+<div id="chatbox" class="hidden">
+
+<div class="chat-header">
+<span>Travel Assistant</span>
+<button onclick="toggleChat()">✕</button>
+</div>
+
+<div id="chat-content"></div>
+
+</div>
+
+<script src="chatbot.js"></script>
+
+</body>
+</html>

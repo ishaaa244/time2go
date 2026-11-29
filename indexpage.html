@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Time 2 GO — Home</title>
+  <meta name="description" content="Time 2 GO — Explore destinations, plan trips and discover top places." />
+  <link rel="stylesheet" href="chatbot.css">
+
+
+  <style>
+:root{
+    --bg:#0F172A;
+    --card:#FFFFFF;
+    --text:#111827;
+    --muted:#64748B;
+    --accent:#06B6D4;
+    --accent2:#8B5CF6;
+    --accent3:#EC4899;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#F8FAFC;
+    color:var(--text);
+}
+
+.wrap{
+    width:95%;
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+/* NAVBAR */
+
+.site-header{
+    background:#0F172A;
+
+    padding:15px 25px;
+
+    border-radius:18px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:30px;
+
+    box-shadow:
+    0 20px 40px rgba(15,23,42,.15);
+}
+
+.brand{
+    color:white;
+    font-size:26px;
+    font-weight:900;
+}
+
+.topnav ul{
+    list-style:none;
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.topnav a{
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+
+    padding:8px 14px;
+
+    border-radius:10px;
+
+    transition:.3s;
+}
+
+.topnav a:hover{
+    background:rgba(255,255,255,.12);
+}
+
+/* HERO */
+
+
+
+   .hero{
+    background: 
+    linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.6)), 
+    url('images/hero-bg.jpg') center/cover no-repeat;
+
+    padding:55px;
+    border-radius:25px;
+    display:flex;
+    align-items:center;
+    gap:40px;
+    margin-bottom:30px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.15);
+}
+
+
+.hero .left{
+    flex:1;
+}
+
+.hero h1{
+    color:white;
+
+    font-size:4rem;
+
+    line-height:1.05;
+
+    margin-bottom:20px;
+
+    font-weight:900;
+}
+
+.hero p{
+    color:white;
+
+    font-size:1.2rem;
+
+    margin-bottom:25px;
+}
+
+.hero .right{
+    width:300px;
+    height:200px;
+
+    background:
+    rgba(255,255,255,.18);
+
+    border-radius:20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:white;
+    font-weight:700;
+
+    backdrop-filter:blur(10px);
+}
+
+/* BUTTONS */
+
+.actions{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    text-decoration:none;
+    padding:14px 24px;
+    border-radius:50px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+.btn-primary{
+    background:white;
+    color:#111827;
+}
+
+.btn-outline{
+    border:2px solid white;
+    color:white;
+}
+
+/* SECTIONS */
+
+.section{
+    background:white;
+
+    border-radius:25px;
+
+    padding:25px;
+
+    margin-bottom:25px;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.05);
+}
+
+.section h2{
+    margin-bottom:10px;
+    font-size:2rem;
+}
+
+.small{
+    color:var(--muted);
+}
+
+/* CARDS */
+
+.dest-grid{
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:20px;
+
+    margin-top:20px;
+
+    list-style:none;
+}
+
+.dest-card{
+
+    background:white;
+
+    overflow:hidden;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.08);
+
+    transition:.3s;
+}
+
+.dest-card:hover{
+    transform:
+    translateY(-8px);
+}
+
+.dest-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.dest-card .title{
+    padding:18px;
+    text-align:center;
+    font-size:1.1rem;
+    font-weight:800;
+}
+
+/* CTA */
+
+.cta{
+
+    background:
+    linear-gradient(
+    135deg,
+    #111827,
+    #1F2937
+    );
+
+    color:white;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    padding:40px;
+}
+
+.cta .small{
+    color:white;
+}
+
+/* FOOTER */
+
+.site-footer{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    margin-top:30px;
+
+    padding-top:20px;
+
+    border-top:1px solid #E2E8F0;
+}
+
+.social{
+    display:flex;
+    gap:10px;
+}
+
+.social a{
+    text-decoration:none;
+
+    background:#0F172A;
+
+    color:white;
+
+    padding:10px 15px;
+
+    border-radius:10px;
+
+    font-weight:700;
+}
+
+/* CHATBOT */
+
+#chatBtn{
+    background:#8B5CF6 !important;
+    color:white;
+}
+
+.chat-header{
+    background:#0F172A !important;
+}
+
+.option-btn{
+    background:#8B5CF6 !important;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .site-header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+        padding:35px;
+    }
+
+    .hero h1{
+        font-size:2.6rem;
+    }
+
+    .hero .right{
+        width:100%;
+    }
+
+    .dest-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+  </style>
+</head>
+
+
+
+<body>
+  
+
+<div class="wrap">
+
+    <header class="site-header">
+
+        <div class="brand">
+            Time 2 GO
+        </div>
+
+        <nav class="topnav">
+<ul>
+<li><a href="indexpage.html">HOME</a></li>
+<li><a href="destinationspage.html">DESTINATIONS</a></li>
+<li><a href="budgetpage.html">BUDGET</a></li>
+<li><a href="packinglist.html">PACKING LIST</a></li>
+<li><a href="experiencespage.html">EXPERIENCES</a></li>
+<li><a href="contactpage.html">CONTACT</a></li>
+</ul>
+</nav>
+
+
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <div class="left">
+
+                <h1>
+                    Travel Beyond
+                    The Ordinary
+                </h1>
+
+                <p>
+                    Explore dream destinations, build smart travel plans,
+                    estimate budgets and create unforgettable adventures
+                    around the world.
+                </p>
+
+                <div class="actions">
+
+                    <a class="btn btn-primary"
+                       href="destinationspage.html">
+                        Explore Destinations
+                    </a>
+
+                    <a class="btn btn-outline"
+                       href="budgetpage.html">
+                        Start Planning
+                    </a>
+
+                </div>
+
+            </div>
+
+            
+
+        </section>
+
+        <section class="section">
+
+            <h2>
+                Top Destinations
+            </h2>
+
+            <p class="small">
+                Explore some of the most popular places
+                around the world.
+            </p>
+
+            <ul class="dest-grid">
+
+                <li class="dest-card">
+                    <img src="images/bali.jpg" alt="Bali">
+                    <div class="title">Bali</div>
+                </li>
+
+                <li class="dest-card">
+                    <img src="images/greece.jpg" alt="Greece">
+                    <div class="title">Greece</div>
+                </li>
+
+                <li class="dest-card">
+                    <img src="images/japan.jpg" alt="Japan">
+                    <div class="title">Japan</div>
+                </li>
+
+                <li class="dest-card">
+                    <img src="images/italy.jpg" alt="Italy">
+                    <div class="title">Italy</div>
+                </li>
+
+            </ul>
+
+            <p style="text-align:center;margin-top:25px;">
+                <a class="small-link"
+                   href="destinationspage.html">
+                    View All Destinations →
+                </a>
+            </p>
+
+        </section>
+
+        <section class="section">
+
+            <h2>
+                Plan Your Trip
+            </h2>
+
+            <p class="small">
+                Use our travel tools to organise every part
+                of your journey.
+            </p>
+
+            <div class="dest-grid">
+
+                <div class="dest-card">
+                    <div class="title">
+                        💰 Budget Calculator
+                    </div>
+
+                    <p style="padding:0 15px 20px;">
+                        Estimate travel costs before you go.
+                    </p>
+
+                    <div style="padding-bottom:20px;text-align:center;">
+                        <a class="btn btn-primary"
+                           href="budgetpage.html">
+                           Open
+                        </a>
+                    </div>
+                </div>
+
+                <div class="dest-card">
+                    <div class="title">
+                        🎒 Packing List
+                    </div>
+
+                    <p style="padding:0 15px 20px;">
+                        Keep track of everything you need.
+                    </p>
+
+                    <div style="padding-bottom:20px;text-align:center;">
+                        <a class="btn btn-primary"
+                           href="packinglist.html">
+                           Open
+                        </a>
+                    </div>
+                </div>
+
+                <div class="dest-card">
+                    <div class="title">
+                        ✈ Experiences
+                    </div>
+
+                    <p style="padding:0 15px 20px;">
+                        Browse activities and attractions.
+                    </p>
+
+                    <div style="padding-bottom:20px;text-align:center;">
+                        <a class="btn btn-primary"
+                           href="experiencespage.html">
+                           Open
+                        </a>
+                    </div>
+                </div>
+
+                <div class="dest-card">
+                    <div class="title">
+                        📸 Gallery
+                    </div>
+
+                    <p style="padding:0 15px 20px;">
+                        Save and organise travel memories.
+                    </p>
+
+                    <div style="padding-bottom:20px;text-align:center;">
+                        <a class="btn btn-primary"
+                           href="gallerypage.html">
+                           Open
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="cta">
+
+            <div>
+                Ready For Your Next Adventure?
+            </div>
+
+            <br>
+
+            <p>
+                Browse destinations, plan your budget,
+                build a packing list and start exploring.
+            </p>
+
+            <br>
+
+            <a class="btn btn-outline"
+               href="destinationspage.html">
+               Get Started
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <div>
+            © <span id="year"></span> Time 2 GO
+        </div>
+
+        <div class="social">
+
+            <a href="#">Instagram</a>
+
+            <a href="#">Facebook</a>
+
+            <a href="#">Twitter</a>
+
+            <a href="#">YouTube</a>
+
+        </div>
+
+    </footer>
+
+</div>
+
+<script>
+document.getElementById("year").textContent =
+new Date().getFullYear();
+</script>
+
+<button id="chatBtn" onclick="toggleChat()">
+🌍
+</button>
+
+<div id="chatbox" class="hidden">
+
+    <div class="chat-header">
+        <span>Travel Assistant</span>
+        <button onclick="toggleChat()">✕</button>
+    </div>
+
+    <div id="chat-content"></div>
+
+</div>
+
+<script src="chatbot.js"></script>
+
+
+</body>
+</html>

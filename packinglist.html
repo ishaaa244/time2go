@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Time 2 GO - Packing List</title>
+
+<link rel="stylesheet" href="chatbot.css">
+
+<style>
+
+:root{
+    --bg:#F8FAFC;
+    --card:#FFFFFF;
+    --text:#111827;
+    --nav:#0F172A;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+.wrap{
+    width:95%;
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+.site-header{
+    background:var(--nav);
+    padding:15px 25px;
+    border-radius:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.brand{
+    color:white;
+    font-size:26px;
+    font-weight:900;
+}
+
+.topnav ul{
+    list-style:none;
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.topnav a{
+    color:white;
+    text-decoration:none;
+    padding:8px 14px;
+    border-radius:10px;
+}
+
+.topnav a:hover{
+    background:rgba(255,255,255,.1);
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.checklist{
+    list-style:none;
+    margin-top:20px;
+}
+
+.checklist li{
+    padding:12px;
+    margin-bottom:10px;
+    background:#F8FAFC;
+    border-radius:12px;
+}
+
+.checklist input{
+    margin-right:10px;
+}
+
+.progress{
+    margin-top:20px;
+}
+
+.progress-text{
+    margin-bottom:10px;
+    font-weight:700;
+}
+
+.progress-bar{
+    height:14px;
+    background:#E5E7EB;
+    border-radius:50px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    width:0%;
+    height:100%;
+    background:
+    linear-gradient(
+    90deg,
+    #06B6D4,
+    #8B5CF6
+    );
+}
+
+.actions{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.btn{
+    padding:14px 24px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:700;
+}
+
+.btn-primary{
+    background:#8B5CF6;
+    color:white;
+}
+
+.btn-secondary{
+    background:#E5E7EB;
+    color:#111827;
+}
+
+#budgetSummary{
+    margin-top:15px;
+    font-weight:700;
+    color:#8B5CF6;
+}
+
+footer{
+    margin-top:30px;
+    padding-top:15px;
+    border-top:1px solid #ddd;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="site-header">
+
+<div class="brand">
+Time 2 GO
+</div>
+
+<nav class="topnav">
+<ul>
+<li><a href="indexpage.html">HOME</a></li>
+<li><a href="destinationspage.html">DESTINATIONS</a></li>
+<li><a href="budgetpage.html">BUDGET</a></li>
+<li><a href="packinglist.html">PACKING LIST</a></li>
+<li><a href="experiencespage.html">EXPERIENCES</a></li>
+<li><a href="contactpage.html">CONTACT</a></li>
+</ul>
+</nav>
+
+</header>
+
+<h1 id="title">Packing List</h1>
+
+<p id="subtitle" style="color:#64748B;margin-bottom:20px;">
+Prepare everything before your trip.
+</p>
+
+<div class="card">
+
+<div id="budgetSummary"></div>
+
+<div class="progress">
+
+<div class="progress-text">
+Packed:
+<span id="packedCount">0/0</span>
+</div>
+
+<div class="progress-bar">
+<div id="progressFill" class="progress-fill"></div>
+</div>
+
+</div>
+
+<ul id="checklist" class="checklist">
+
+</ul>
+
+<div class="actions">
+
+<a
+id="backToBudget"
+class="btn btn-secondary"
+href="#">
+
+Back To Budget
+
+</a>
+
+<a
+id="toExperiences"
+class="btn btn-primary"
+href="#">
+
+See Experiences
+
+</a>
+
+</div>
+
+</div>
+
+<footer>
+© <span id="year"></span> Time 2 GO
+</footer>
+
+</div>
+
+<button id="chatBtn" onclick="toggleChat()">
+🌍
+</button>
+
+<div id="chatbox" class="hidden">
+
+<div class="chat-header">
+
+<span>
+Travel Assistant
+</span>
+
+<button onclick="toggleChat()">
+✕
+</button>
+
+</div>
+
+<div id="chat-content"></div>
+
+</div>
+
+<script src="chatbot.js"></script>
+<script>
+
+function getDest(){
+    return new URLSearchParams(
+        window.location.search
+    ).get("dest") || "";
+}
+
+const packingLists = {
+
+"Bali":[
+"Passport",
+"Tickets",
+"Swimwear",
+"Sunscreen",
+"Sandals",
+"Sunglasses",
+"Phone Charger",
+"Travel Adapter"
+],
+
+"Tokyo":[
+"Passport",
+"Tickets",
+"Portable WiFi",
+"Power Adapter",
+"Walking Shoes",
+"Light Jacket",
+"Phone Charger",
+"Camera"
+],
+
+"Paris":[
+"Passport",
+"Tickets",
+"Comfortable Shoes",
+"Light Jacket",
+"Camera",
+"Day Bag",
+"Phone Charger",
+"Umbrella"
+],
+
+"Dubai":[
+"Passport",
+"Tickets",
+"Sunglasses",
+"Light Clothing",
+"Sunscreen",
+"Water Bottle",
+"Phone Charger",
+"Travel Adapter"
+],
+
+"Delhi":[
+"Passport",
+"Tickets",
+"Water Bottle",
+"Comfortable Clothes",
+"Power Bank",
+"Phone Charger",
+"Walking Shoes",
+"Medications"
+],
+
+"Greece":[
+"Passport",
+"Swimwear",
+"Sunscreen",
+"Sandals",
+"Sunglasses",
+"Camera",
+"Phone Charger",
+"Hat"
+],
+
+"Kenya":[
+"Passport",
+"Safari Hat",
+"Binoculars",
+"Sunscreen",
+"Insect Repellent",
+"Camera",
+"Walking Shoes",
+"Phone Charger"
+],
+
+"Rome":[
+"Passport",
+"Walking Shoes",
+"Day Bag",
+"Camera",
+"Power Bank",
+"Travel Adapter",
+"Water Bottle",
+"Light Jacket"
+],
+
+"New York":[
+"Passport",
+"Comfortable Shoes",
+"Metro Card",
+"Phone Charger",
+"Power Bank",
+"Jacket",
+"Day Bag",
+"Camera"
+]
+
+};
+
+const dest = decodeURIComponent(
+    getDest()
+);
+
+const list =
+packingLists[dest] ||
+[
+"Passport",
+"Tickets",
+"Phone Charger",
+"Clothes",
+"Toiletries"
+];
+
+if(dest){
+
+document.getElementById(
+'title'
+).textContent =
+'Packing List - ' + dest;
+
+document.getElementById(
+'subtitle'
+).textContent =
+'Prepare everything you need for your trip to ' +
+dest +
+'.';
+
+}
+
+const checklist =
+document.getElementById(
+'checklist'
+);
+
+list.forEach(function(item,index){
+
+const li =
+document.createElement('li');
+
+li.innerHTML =
+
+'<label>' +
+
+'<input type="checkbox" data-id="' +
+index +
+'"> ' +
+
+item +
+
+'</label>';
+
+checklist.appendChild(li);
+
+});
+
+function getStorageKey(id){
+
+return
+
+'t2go_pack_' +
+dest +
+'_' +
+id;
+
+}
+
+document
+.querySelectorAll(
+'#checklist input'
+)
+.forEach(function(box){
+
+const id =
+box.dataset.id;
+
+if(
+localStorage.getItem(
+getStorageKey(id)
+) === '1'
+){
+box.checked = true;
+}
+
+box.addEventListener(
+'change',
+function(){
+
+localStorage.setItem(
+getStorageKey(id),
+box.checked ? '1' : '0'
+);
+
+updateProgress();
+
+}
+);
+
+});
+
+function updateProgress(){
+
+const boxes =
+document.querySelectorAll(
+'#checklist input'
+);
+
+const total =
+boxes.length;
+
+let checked = 0;
+
+boxes.forEach(function(box){
+
+if(box.checked){
+
+checked++;
+
+}
+
+});
+
+document.getElementById(
+'packedCount'
+).textContent =
+checked +
+' / ' +
+total;
+
+document.getElementById(
+'progressFill'
+).style.width =
+((checked/total)*100)
++'%';
+
+}
+
+updateProgress();
+
+const savedBudget =
+localStorage.getItem(
+'t2go_budget_' +
+dest
+);
+
+if(savedBudget){
+
+try{
+
+const budget =
+JSON.parse(savedBudget);
+
+document.getElementById(
+'budgetSummary'
+).innerHTML =
+
+'Estimated Budget: ₹' +
+
+budget.total
+.toLocaleString(
+'en-IN'
+);
+
+}catch(err){}
+
+}
+
+const q =
+dest ?
+
+'?dest=' +
+encodeURIComponent(dest)
+
+:
+
+'';
+
+document.getElementById(
+'backToBudget'
+).href =
+
+'budgetpage.html' +
+q;
+
+document.getElementById(
+'toExperiences'
+).href =
+
+'experiencespage.html' +
+q;
+
+document.getElementById(
+'year'
+).textContent =
+
+new Date()
+.getFullYear();
+
+</script>
+
+</body>
+</html>
